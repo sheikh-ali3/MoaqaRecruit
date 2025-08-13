@@ -1,0 +1,184 @@
+Title:
+Build Public Website for MOAQA Recruitment ERP in MERN + PostgreSQL
+
+Description for AI Agent:
+You are to build a responsive, production-ready web application using MERN stack with PostgreSQL as the database. The website will be the public-facing portion of the MOAQA Recruitment ERP platform and must have the exact structure and functionality detailed below. The backend should use Node.js + Express, and the frontend should be React.js with TailwindCSS.
+
+All code must be modular, role-ready for future expansion, and follow MVC architecture for backend and component-based structure for frontend. The database connection will use pg (node-postgres) or Sequelize ORM.
+
+Website Structure & Functional Requirements
+1. Landing Page (/)
+Overview of MOAQA (text + images)
+
+Call-to-action buttons: Register and Login
+
+Two sections: Benefits for Enterprises and Benefits for Job Seekers
+
+Use animated hero section with CTA buttons
+
+Footer with links to all pages
+
+2. Jobs Portal Page (/jobs)
+Fetch and display only approved jobs from backend (PostgreSQL jobs table with status='approved')
+
+Filters: Location, Job Title, Experience Level, Compatibility Score
+
+Clicking “Apply” redirects to Login/Register if user is not logged in
+
+Paginated listing with search
+
+3. Resume Creation Page (/resume-builder)
+Accessible only after login (Job Seeker role)
+
+Simple NLP-based resume builder form (fields: personal info, education, experience, skills)
+
+Live preview of resume in right pane
+
+Option to Download as PDF
+
+Backend endpoint to store structured JSON version of resume in PostgreSQL
+
+4. Our Solutions Page (/solutions)
+Display list of ERP modules (HRMS, CRM, Payroll) with icons & descriptions
+
+Each module card should have "Request Demo" button (submits form to backend)
+
+5. Product Page (/products)
+Show list of digital/physical products from backend
+
+Card layout with image, title, description, price
+
+“Buy Now” button (future e-commerce integration placeholder)
+
+6. Pricing Page (/pricing)
+Show 3 pricing tiers: Basic, Pro, Custom
+
+Monthly/Yearly toggle with animated price switch
+
+Features comparison table (table data fetched from backend for flexibility)
+
+CTA buttons to register as an enterprise
+
+7. About Us Page (/about)
+Sections: Mission, Vision, Leadership Team, Company Journey Timeline
+
+8. Contact Us Page (/contact)
+Form fields: Name, Email, Message (POST to backend)
+
+Contact info section: Address, Email, Phone
+
+Optional live chat widget integration
+
+9. Privacy Policy Page (/privacy-policy)
+Static content fetched from backend for CMS flexibility
+
+10. Terms of Use Page (/terms)
+Static content fetched from backend
+
+11. FAQs Page (/faqs)
+Accordion-based FAQ listing fetched from backend
+
+Each question/answer stored in PostgreSQL
+
+Backend API Requirements
+Tech: Node.js + Express + PostgreSQL
+
+Routes:
+
+GET /api/jobs → List approved jobs with filters
+
+POST /api/resume → Save resume (Auth required)
+
+GET /api/products → List products
+
+GET /api/pricing → List plans
+
+POST /api/contact → Save contact form submission
+
+GET /api/faqs → List FAQs
+
+GET /api/content/:page → Return static page content (about, privacy, terms)
+
+Auth: JWT-based login for resume builder
+
+Security: CORS enabled, input validation with Joi/Yup
+
+Database Structure (PostgreSQL)
+sql
+Copy
+Edit
+CREATE TABLE jobs (
+    id SERIAL PRIMARY KEY,
+    title TEXT,
+    location TEXT,
+    experience_level TEXT,
+    compatibility_score INT,
+    description TEXT,
+    status TEXT DEFAULT 'pending'
+);
+
+CREATE TABLE resumes (
+    id SERIAL PRIMARY KEY,
+    seeker_id INT,
+    resume_json JSONB,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    description TEXT,
+    price NUMERIC,
+    image_url TEXT
+);
+
+CREATE TABLE pricing_plans (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    monthly_price NUMERIC,
+    yearly_price NUMERIC,
+    features TEXT[]
+);
+
+CREATE TABLE faqs (
+    id SERIAL PRIMARY KEY,
+    question TEXT,
+    answer TEXT
+);
+
+CREATE TABLE contact_messages (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    email TEXT,
+    message TEXT,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE content_pages (
+    id SERIAL PRIMARY KEY,
+    slug TEXT,
+    title TEXT,
+    content TEXT
+);
+Frontend Expectations
+React.js with TailwindCSS
+
+React Router for navigation
+
+Reusable components: Navbar, Footer, JobCard, PricingTable, ResumeForm
+
+Axios for API calls
+
+State Management: React Context or Redux (your choice)
+
+Responsive Design for mobile/tablet/desktop
+
+Deliverables:
+
+/frontend – React app with all pages & components
+
+/backend – Express server with routes & PostgreSQL integration
+
+/database/schema.sql – Ready-to-run SQL schema
+
+.env.example – Environment variables setup
